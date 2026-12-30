@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>神奇藥水師：濃度大挑戰</title>
+<title>魔藥學大師：濃度大挑戰</title>
 <style>
   :root{
     --wood-dark:#3a2417;
@@ -59,9 +59,10 @@
   /* ---------- Header ---------- */
   .topbar{
     display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-    background:rgba(255,255,255,.68);
-    border:1px solid rgba(120,90,60,.14);
-    border-radius:var(--radius-lg);
+    background:linear-gradient(180deg, rgba(255,250,238,.92), rgba(246,234,206,.92));
+    border:1px solid rgba(196,145,55,.55);
+    box-shadow:inset 0 0 0 3px rgba(255,248,228,.7), inset 0 0 0 4px rgba(196,145,55,.35), 0 8px 22px rgba(90,60,30,.14);
+    border-radius:12px;
     padding:14px 20px;
     margin-bottom:14px;
     backdrop-filter:blur(6px);
@@ -108,34 +109,70 @@
   /* ---------- Level dots ---------- */
   .stage-tabs{
     display:flex;gap:22px;flex-wrap:wrap;justify-content:center;
-    background:rgba(255,255,255,.55);
-    border:1px solid rgba(120,90,60,.12);
-    border-radius:var(--radius-lg);
+    background:linear-gradient(180deg, rgba(255,250,238,.88), rgba(246,234,206,.88));
+    border:1px solid rgba(196,145,55,.55);
+    box-shadow:inset 0 0 0 3px rgba(255,248,228,.7), inset 0 0 0 4px rgba(196,145,55,.35), 0 8px 22px rgba(90,60,30,.12);
+    border-radius:12px;
     padding:12px 16px;margin-bottom:14px;
   }
   .stage-group{display:flex;flex-direction:column;align-items:center;gap:6px;}
-  .stage-group-name{font-size:11.5px;color:var(--muted);letter-spacing:.05em;}
-  .dot-row{display:flex;gap:7px;}
+  /* 章節名稱：兩側金色細線 */
+  .stage-group-name{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;color:#8a5d17;letter-spacing:.14em;
+  }
+  .stage-group-name::before,.stage-group-name::after{
+    content:"";width:22px;height:1.5px;
+  }
+  .stage-group-name::before{background:linear-gradient(90deg,rgba(196,145,55,0),rgba(196,145,55,.85));}
+  .stage-group-name::after{background:linear-gradient(90deg,rgba(196,145,55,.85),rgba(196,145,55,0));}
+  /* 關卡路徑：金色細線串起每一枚關卡徽章 */
+  .dot-row{display:flex;gap:12px;position:relative;align-items:center;padding:3px 2px;}
+  .dot-row::before{
+    content:"";position:absolute;left:18px;right:18px;top:50%;height:2px;transform:translateY(-50%);
+    background:linear-gradient(90deg,rgba(196,145,55,.35),#e2bd63,rgba(196,145,55,.35));
+  }
+  /* 關卡徽章：金色斜面外環＋羊皮紙內圈 */
   .level-dot{
-    width:30px;height:30px;border-radius:50%;
-    border:1.5px solid rgba(120,90,60,.25);
-    background:rgba(255,255,255,.6);
-    color:var(--muted);font-size:12px;font-weight:700;
+    --ring:linear-gradient(145deg,#fdeeb8 0%,#d9a441 38%,#94651b 68%,#f0cf78 100%);
+    --core:radial-gradient(circle at 50% 38%,#fffdf6 0%,#f6ead0 70%,#e8d3a6 100%);
+    position:relative;z-index:1;
+    width:34px;height:34px;border-radius:50%;padding:0;
+    border:2.5px solid transparent;
+    background:var(--core) padding-box, var(--ring) border-box;
+    box-shadow:0 2px 4px rgba(90,55,10,.35), inset 0 1px 2px rgba(255,255,255,.9), inset 0 -2px 3px rgba(150,100,30,.25);
+    color:#7a4f14;font-family:Georgia,"Times New Roman",serif;font-size:14px;font-weight:700;
     display:flex;align-items:center;justify-content:center;
-    cursor:pointer;transition:all .18s ease;
+    cursor:pointer;transition:transform .18s ease, box-shadow .18s ease;
   }
-  .level-dot[disabled]{cursor:not-allowed;opacity:.4;}
-  .level-dot.current{
-    border-color:var(--glow-amber);
-    box-shadow:0 0 10px rgba(201,113,26,.4);
-    background:rgba(255,178,56,.18);
-    color:#7a3f06;
-  }
+  /* 已完成：嵌入青綠寶石 */
   .level-dot.done{
-    background:linear-gradient(160deg,var(--good),#237a4c);
-    border-color:transparent;color:#fff;
+    --core:radial-gradient(circle at 36% 30%,#d8fff6 0%,#5fd3c2 18%,#1f9d90 48%,#0b5257 100%);
+    color:#fffdf3;text-shadow:0 1px 2px rgba(0,45,45,.75);
   }
-  .level-dot:not([disabled]):hover{transform:translateY(-2px);}
+  /* 魔王關：稍大、完成後是紫色寶石 */
+  .level-dot.boss{width:40px;height:40px;font-size:16px;}
+  .level-dot.boss.done{
+    --core:radial-gradient(circle at 36% 30%,#f6dcff 0%,#c77df0 20%,#8a2fc4 52%,#3f1162 100%);
+    text-shadow:0 1px 2px rgba(40,0,60,.8);
+  }
+  /* 目前所在關卡：琥珀色光暈呼吸 */
+  .level-dot.current{
+    transform:scale(1.14);
+    box-shadow:0 0 0 3px rgba(255,226,150,.75), 0 0 16px 3px rgba(255,170,40,.65), 0 2px 4px rgba(90,55,10,.35);
+    animation:dot-glow 2.4s ease-in-out infinite;
+  }
+  @keyframes dot-glow{
+    0%,100%{box-shadow:0 0 0 3px rgba(255,226,150,.75), 0 0 12px 2px rgba(255,170,40,.5), 0 2px 4px rgba(90,55,10,.35);}
+    50%{box-shadow:0 0 0 3px rgba(255,226,150,.9), 0 0 20px 5px rgba(255,170,40,.75), 0 2px 4px rgba(90,55,10,.35);}
+  }
+  /* 尚未解鎖：褪色的青銅 */
+  .level-dot[disabled]{
+    --ring:linear-gradient(145deg,#e4dccb,#b3a68c 55%,#d6cbb4);
+    --core:radial-gradient(circle at 50% 38%,#f3ede0,#e2d8c3);
+    color:#b0a185;cursor:not-allowed;box-shadow:inset 0 1px 2px rgba(255,255,255,.7);
+  }
+  .level-dot:not([disabled]):not(.current):hover{transform:translateY(-2px) scale(1.06);}
 
   /* ---------- Board layout ---------- */
   .board{
@@ -156,11 +193,28 @@
     height:100%;                 /* fill the stretched grid cell */
     display:flex;
     flex-direction:column;
-    background:rgba(255,255,255,.72);
-    border:1px solid rgba(120,90,60,.14);
-    border-radius:var(--radius-lg);
-    padding:16px;
-    box-shadow:var(--shadow-deep);
+    position:relative;
+    /* 羊皮紙底：暖米色漸層＋淡淡的紙紋斑點 */
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255,253,246,.0) 55%, rgba(196,150,80,.16) 100%),
+      radial-gradient(circle at 18% 22%, rgba(214,180,120,.10) 0 18%, transparent 19%),
+      radial-gradient(circle at 78% 64%, rgba(214,180,120,.08) 0 22%, transparent 23%),
+      linear-gradient(180deg, rgba(255,250,238,.94), rgba(246,234,206,.94));
+    border:none;
+    border-radius:12px;
+    padding:30px 30px 28px;
+    box-shadow:0 18px 40px rgba(90,60,30,.22), inset 0 0 28px rgba(170,120,50,.14);
+  }
+  /* 金色花邊框（九宮格：四角花紋與寶石固定，四邊隨面板伸長） */
+  .panel > .panel-frame{
+    position:absolute;inset:0;z-index:6;pointer-events:none;
+    border:48px solid transparent;
+    border-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 width=%22144%22 height=%22144%22 viewBox=%220 0 144 144%22%3E %3Cdefs%3E %3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E %3Cstop offset=%220%22 stop-color=%22%23fbe7a6%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23d9a441%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23a8741f%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f1cf72%22/%3E %3C/linearGradient%3E %3ClinearGradient id=%22t%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E %3Cstop offset=%220%22 stop-color=%22%23b9fff1%22/%3E%3Cstop offset=%22.5%22 stop-color=%22%2322a99a%22/%3E%3Cstop offset=%221%22 stop-color=%22%230d5f63%22/%3E %3C/linearGradient%3E %3Cg id=%22c%22%3E %3Cpath d=%22M5 48 V22 Q5 5 22 5 H48%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%222.6%22/%3E %3Cpath d=%22M11 48 V26 Q11 11 26 11 H48%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%221.1%22 opacity=%22.9%22/%3E %3Cpath d=%22M28 9 C36 2 46 4 46 11 C46 16 40 17 38 13%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M9 28 C2 36 4 46 11 46 C16 46 17 40 13 38%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M21 31 C27 31 31 27 31 21%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%221.4%22/%3E %3Ccircle cx=%2235%22 cy=%2215%22 r=%221.6%22 fill=%22%23f3d27a%22/%3E%3Ccircle cx=%2215%22 cy=%2235%22 r=%221.6%22 fill=%22%23f3d27a%22/%3E %3Cpath d=%22M17 6.5 L27.5 17 L17 27.5 L6.5 17 Z%22 fill=%22url(%23g)%22 stroke=%22%238a5d17%22 stroke-width=%22.8%22/%3E %3Cpath d=%22M17 10 L24 17 L17 24 L10 17 Z%22 fill=%22url(%23t)%22/%3E %3Cpath d=%22M17 10.5 L20.5 14 L17 15.5 L13.5 14 Z%22 fill=%22%23ffffff%22 opacity=%22.7%22/%3E %3C/g%3E %3C/defs%3E %3Cpath d=%22M47 5 H97 M47 139 H97 M5 47 V97 M139 47 V97%22 stroke=%22%23d9a441%22 stroke-width=%222.6%22 fill=%22none%22/%3E %3Cpath d=%22M47 11 H97 M47 133 H97 M11 47 V97 M133 47 V97%22 stroke=%22%23c39037%22 stroke-width=%221.1%22 fill=%22none%22 opacity=%22.9%22/%3E %3Cuse xlink:href=%22%23c%22/%3E %3Cuse xlink:href=%22%23c%22 transform=%22translate(144 0) scale(-1 1)%22/%3E %3Cuse xlink:href=%22%23c%22 transform=%22translate(0 144) scale(1 -1)%22/%3E %3Cuse xlink:href=%22%23c%22 transform=%22translate(144 144) scale(-1 -1)%22/%3E %3C/svg%3E") 48 stretch;
+    filter:drop-shadow(0 1px 1.2px rgba(90,55,10,.35));
+  }
+  .panel h2{
+    padding-bottom:7px;margin-bottom:10px !important;
+    background:linear-gradient(90deg, rgba(196,145,55,0), rgba(196,145,55,.75) 18%, rgba(196,145,55,.75) 82%, rgba(196,145,55,0)) bottom/100% 1.5px no-repeat;
   }
 
   /* ---------- Task panel ---------- */
@@ -172,7 +226,7 @@
     border-radius:var(--radius-md);
     padding:12px 14px;
     font-size:13.5px;line-height:1.7;
-    box-shadow:inset 0 0 0 1px rgba(0,0,0,.05), 0 6px 14px rgba(90,60,30,.12);
+    box-shadow:inset 0 0 0 1px rgba(196,145,55,.45), 0 6px 14px rgba(90,60,30,.12);
     position:relative;
   }
   .task-panel h2{display:flex;align-items:center;gap:6px;}
@@ -220,7 +274,7 @@
     color:var(--ink);
     border-radius:var(--radius-md);
     padding:12px 14px;
-    box-shadow:inset 0 0 0 1px rgba(0,0,0,.05), 0 6px 14px rgba(90,60,30,.12);
+    box-shadow:inset 0 0 0 1px rgba(196,145,55,.45), 0 6px 14px rgba(90,60,30,.12);
   }
   .formula-box .formula-title{font-weight:700;color:var(--wood-dark);font-size:12.5px;margin-bottom:6px;}
   .formula-line{
@@ -244,6 +298,17 @@
     background:rgba(201,69,69,.08);border:1px solid rgba(201,69,69,.35);color:#a13a3a;
   }
   @keyframes pop-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .fb-scaffold-btn{
+    margin-top:8px;border:none;border-radius:999px;padding:8px 16px;cursor:pointer;
+    font-size:13px;font-weight:700;color:#fff;
+    background:linear-gradient(160deg,var(--glow-magenta),var(--glow-magenta-dark));
+    box-shadow:0 3px 10px rgba(169,68,224,.3);touch-action:manipulation;
+  }
+  .scaffold-box.sc-flash{animation:sc-flash 1.6s ease 2;}
+  @keyframes sc-flash{
+    0%,100%{box-shadow:0 0 0 0 rgba(169,68,224,0);}
+    40%{box-shadow:0 0 0 6px rgba(169,68,224,.35);background:rgba(169,68,224,.14);}
+  }
 
   /* ---------- Beaker panel ---------- */
   .beaker-panel{
@@ -501,8 +566,8 @@
   /* ---------- Victory overlay (final boss cleared) ---------- */
   .victory-overlay{
     position:fixed;inset:0;z-index:200;
-    display:flex;align-items:center;justify-content:center;
-    padding:24px;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:24px 16px 32px;overflow-y:auto;
   }
   .victory-overlay[hidden]{display:none;}
   .victory-backdrop{
@@ -513,14 +578,14 @@
   .victory-content{
     position:relative;z-index:1;
     display:flex;flex-direction:column;align-items:center;gap:12px;
-    max-width:min(760px,94vw);text-align:center;
+    max-width:min(760px,94vw);text-align:center;margin:auto 0;
     animation:victory-pop .65s cubic-bezier(.22,.9,.3,1.25);
   }
   @keyframes victory-pop{
     from{opacity:0;transform:scale(.72) translateY(24px);}
     to{opacity:1;transform:scale(1) translateY(0);}
   }
-  .victory-frame{position:relative;width:min(540px,86vw,58vh);height:min(540px,86vw,58vh);}
+  .victory-frame{position:relative;width:min(400px,72vw,40vh);height:min(400px,72vw,40vh);flex-shrink:0;}
   .victory-portrait{
     position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);
     width:60%;height:60%;border-radius:50%;overflow:hidden;z-index:1;
@@ -548,7 +613,44 @@
     font-size:clamp(15px,2.2vw,20px);max-width:640px;color:#e6d9f7;line-height:1.65;
     text-shadow:0 1px 5px rgba(0,0,0,.35);
   }
-  .victory-close{padding:15px 44px;font-size:clamp(16px,2vw,19px);margin-top:8px;}
+  .victory-main,.victory-cert{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;}
+  .victory-main[hidden],.victory-cert[hidden]{display:none;}
+  .victory-recap{
+    width:min(600px,92vw);padding:14px 16px 12px;border-radius:14px;
+    background:rgba(255,248,232,.1);border:1px solid rgba(255,214,140,.35);
+    animation:enter-rise .6s ease 1.2s both;
+  }
+  .recap-head{font-size:13px;font-weight:700;letter-spacing:.2em;color:#ffd98a;margin-bottom:10px;}
+  .recap-badges{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);}
+  .recap-badge{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:#f3e6ff;}
+  .recap-badge img{width:clamp(58px,12vw,78px);height:clamp(58px,12vw,78px);border-radius:50%;object-fit:contain;
+    filter:drop-shadow(0 0 10px rgba(255,200,90,.55));animation:badge-earn 1.1s cubic-bezier(.3,1.4,.5,1) both;}
+  .recap-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;}
+  .recap-stat{padding:6px 12px;border-radius:999px;font-size:13px;color:#fff3d6;
+    background:rgba(255,214,140,.14);border:1px solid rgba(255,214,140,.3);}
+  .recap-stat b{color:#ffd166;font-size:16px;margin:0 2px;}
+  .cert-form{width:min(600px,92vw);display:flex;flex-direction:column;gap:8px;align-items:center;
+    animation:enter-rise .6s ease 1.5s both;}
+  .cert-form label{font-size:14px;color:#e6d9f7;}
+  .cert-row{display:flex;gap:8px;width:100%;max-width:420px;}
+  .cert-row input{flex:1;min-width:0;width:0;padding:11px 14px;border-radius:10px;border:1.5px solid rgba(255,214,140,.6);
+    background:rgba(255,250,238,.96);font-size:16px;color:#5a3d1e;outline:none;}
+  .cert-row input:focus{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.3);}
+  .cert-row .action-btn{white-space:nowrap;padding:11px 20px;}
+  .cert-err{font-size:13px;color:#ffb3b3;}
+  .victory-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px;
+    animation:enter-rise .6s ease 1.7s both;}
+  .v-btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;cursor:pointer;
+    font-size:14px;font-weight:700;text-decoration:none;color:#fff3d6;
+    background:rgba(255,214,140,.16);border:1px solid rgba(255,214,140,.5);touch-action:manipulation;}
+  .v-btn:hover{background:rgba(255,214,140,.28);}
+  .v-btn.ghost{background:transparent;border-color:rgba(230,217,247,.35);color:#e6d9f7;}
+  #certImg{width:min(900px,92vw);max-height:70vh;object-fit:contain;border-radius:6px;
+    box-shadow:0 18px 50px rgba(0,0,0,.55);animation:victory-pop .6s cubic-bezier(.22,.9,.3,1.25);}
+  .cert-tip{font-size:13px;color:#d9cbe9;}
+  .victory-cert .victory-actions{animation:none;}
+  #certDownload{text-decoration:none;}
+  .victory-content.cert-mode .victory-frame{display:none;}
   .victory-particles{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible;}
 
   /* ---------- Scaffold (解題鷹架) ---------- */
@@ -618,6 +720,57 @@
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
   }
+
+  /* ============ 動畫 ============ */
+  /* 加入材料：晶體或水滴落入燒杯，液面泛起漣漪 */
+  .fall-item{position:absolute;left:50%;top:6%;z-index:5;pointer-events:none;
+    animation:fall-in var(--fd,.55s) cubic-bezier(.55,0,.9,.6) forwards;}
+  .fall-item img{width:32px;height:32px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));}
+  .fall-drop{width:9px;height:13px;border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+    background:radial-gradient(circle at 35% 35%, #ffffff 0 18%, var(--dc,#7fd0ff) 45%, var(--dc2,#2b86c9) 100%);
+    box-shadow:0 1px 2px rgba(0,40,80,.25);}
+  @keyframes fall-in{
+    0%{transform:translate(var(--fx,0),-24px) rotate(0deg) scale(.7);opacity:0;}
+    15%{opacity:1;}
+    85%{opacity:1;}
+    100%{transform:translate(var(--fx,0),var(--fy,120px)) rotate(var(--fr,0deg)) scale(1);opacity:0;}
+  }
+  .ripple{position:absolute;left:50%;z-index:4;pointer-events:none;width:30px;height:8px;margin-left:-15px;
+    border-radius:50%;border:2px solid rgba(255,255,255,.75);opacity:0;
+    animation:ripple .7s ease-out var(--rd,.5s) forwards;}
+  @keyframes ripple{0%{transform:scale(.3);opacity:.9;}100%{transform:scale(3.2);opacity:0;}}
+  /* 讀數變動時跳一下 */
+  .readout .stat.bump b{animation:num-bump .45s ease;}
+  @keyframes num-bump{0%{transform:scale(1);}35%{transform:scale(1.28);color:#b8790f;}100%{transform:scale(1);}}
+  /* 答錯：燒杯搖晃、回饋框輕輕晃動 */
+  .beaker-wrap.wobble{animation:wobble .55s ease;}
+  @keyframes wobble{0%,100%{transform:rotate(0);}20%{transform:rotate(-4deg);}40%{transform:rotate(3.5deg);}60%{transform:rotate(-2.5deg);}80%{transform:rotate(1.5deg);}}
+  .feedback-box.shake{animation:fb-shake .45s ease;}
+  @keyframes fb-shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-6px);}40%{transform:translateX(5px);}60%{transform:translateX(-3px);}80%{transform:translateX(2px);}}
+  /* 過關：關卡徽章嵌入寶石、閃過一道光 */
+  .level-dot.just-done{animation:gem-set .8s cubic-bezier(.3,1.6,.5,1);overflow:hidden;}
+  .level-dot.just-done::after{content:"";position:absolute;inset:-2px;border-radius:50%;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);
+    transform:translateX(-120%);animation:gem-shine .9s ease .35s forwards;}
+  @keyframes gem-set{0%{transform:scale(.6);}60%{transform:scale(1.3);}100%{transform:scale(1);}}
+  @keyframes gem-shine{to{transform:translateX(120%);}}
+  /* 獲得章節徽章：轉一圈並放出金光 */
+  .badge.just-earned{animation:badge-earn 1.3s cubic-bezier(.3,1.4,.5,1);}
+  @keyframes badge-earn{
+    0%{transform:scale(.4) rotate(-180deg);box-shadow:0 0 0 0 rgba(255,200,80,.9);}
+    55%{transform:scale(1.45) rotate(10deg);box-shadow:0 0 0 14px rgba(255,200,80,0);}
+    100%{transform:scale(1.05) rotate(0);}
+  }
+  /* 藥方確定：蓋章 */
+  .rs-tag.stamp{animation:stamp .5s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes stamp{0%{transform:scale(2.4) rotate(-14deg);opacity:0;}60%{transform:scale(.92) rotate(2deg);opacity:1;}100%{transform:scale(1) rotate(0);}}
+  /* 鷹架完成一步：勾勾彈出 */
+  .sc-step.just .sc-num{animation:check-pop .5s cubic-bezier(.3,1.8,.5,1);}
+  .sc-step.just .sc-explain{animation:pop-in .4s ease;}
+  @keyframes check-pop{0%{transform:scale(0);}70%{transform:scale(1.35);}100%{transform:scale(1);}}
+  /* 進入關卡：故事與目標依序滑入 */
+  .enter-anim{animation:enter-rise .5s ease both;}
+  @keyframes enter-rise{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
 </style>
 </head>
 <body>
@@ -629,7 +782,7 @@
     <div class="brand">
       <img class="brand-avatar" id="brandAvatar" alt="藥水學徒" src="">
       <div>
-        <h1>神奇藥水師</h1>
+        <h1>魔藥學大師</h1>
         <p class="subtitle">濃度大挑戰 · Solution Alchemist</p>
       </div>
     </div>
@@ -642,6 +795,7 @@
 
   <main class="board">
     <section class="panel task-panel">
+      <div class="panel-frame" aria-hidden="true"></div>
       <h2>任務卷軸</h2>
       <div class="task-content">
         <div class="story-box" id="storyBox"></div>
@@ -653,6 +807,7 @@
     </section>
 
     <section class="panel beaker-panel" id="beakerPanel">
+      <div class="panel-frame" aria-hidden="true"></div>
       <div class="beaker-center">
         <div class="beaker-stage">
           <div class="beaker-wrap" id="beakerWrap">
@@ -669,6 +824,7 @@
     </section>
 
     <section class="panel shelf-panel">
+      <div class="panel-frame" aria-hidden="true"></div>
       <h2 class="shelf-title">材料架</h2>
       <div class="goal-box" id="goalBox"></div>
       <div class="recipe-card" id="recipeCard" hidden></div>
@@ -725,11 +881,38 @@
         <img class="victory-img victory-img-a" id="victoryImgA" alt="詛咒正在消散的國王" src="">
         <img class="victory-img victory-img-b" id="victoryImgB" alt="完全解咒的國王" src="">
       </div>
-      <img class="victory-frame-img" id="victoryFrameImg" alt="大藥水師徽章圈" src="">
+      <img class="victory-frame-img" id="victoryFrameImg" alt="魔藥學大師徽章圈" src="">
     </div>
-    <div class="victory-title">你已經是正式的大藥水師了！</div>
-    <div class="victory-sub">三個階段的試煉全部通過，國王身上的詛咒已經徹底解除。</div>
-    <button class="action-btn primary victory-close" id="victoryCloseBtn">太棒了！</button>
+    <div class="victory-main" id="victoryMain">
+      <div class="victory-title">你已經是正式的魔藥學大師了！</div>
+      <div class="victory-sub">三個階段的試煉全部通過，國王身上的詛咒已經徹底解除。</div>
+      <div class="victory-recap">
+        <div class="recap-head">你的蒐集成果</div>
+        <div class="recap-badges" id="recapBadges"></div>
+        <div class="recap-stats" id="recapStats"></div>
+      </div>
+      <div class="cert-form">
+        <label for="certName">寫下你的名字，領取魔藥學大師結業證書</label>
+        <div class="cert-row">
+          <input id="certName" type="text" maxlength="12" placeholder="你的名字" autocomplete="off">
+          <button class="action-btn primary" id="certMakeBtn">領取證書</button>
+        </div>
+        <div class="cert-err" id="certErr" hidden></div>
+      </div>
+      <div class="victory-actions">
+        <button class="v-btn" id="victoryReplayBtn">再玩一次</button>
+        <a class="v-btn" id="victoryHomeBtn" href="https://applemotocycle-collab.github.io/science/#games">返回理化實驗基地</a>
+        <button class="v-btn ghost" id="victoryCloseBtn">關閉</button>
+      </div>
+    </div>
+    <div class="victory-cert" id="victoryCert" hidden>
+      <img id="certImg" alt="魔藥學大師結業證書">
+      <div class="cert-tip">平板或手機可以長按圖片儲存，或按下方按鈕下載。</div>
+      <div class="victory-actions">
+        <a class="action-btn primary" id="certDownload" download="魔藥學大師結業證書.png">下載證書</a>
+        <button class="v-btn" id="certBackBtn">回到成果頁</button>
+      </div>
+    </div>
   </div>
   <div class="victory-particles" id="victoryParticles"></div>
 </div>
@@ -1185,7 +1368,7 @@
       story:"顧客點了一杯特調濃度的果汁藥水，濃度目標又變了。自由調整溶質與水的體積，直到指針停在目標刻度上。",
       hint:"別忘了分母是「溶液的總體積」，不是只有水的體積。本遊戲假設混合後體積可以直接相加，所以溶液體積 = 溶質體積 + 水的體積；但真實世界中，例如酒精加水，混合後的體積會比兩者相加還少一點。"
     },
-    { stage:2, name:"稀釋的奧秘", mode:"dilution",
+    { stage:2, name:"稀釋的奧秘", mode:"dilution", scaffoldOpen:true,
       gen(){
         const p = pick(DILUTION_PAIRS);
         return {c1:p.c1, v1:p.v1, c2:p.c2};
@@ -1236,12 +1419,21 @@
   function loadSave(){
     try{
       const raw = localStorage.getItem(SAVE_KEY);
-      if(!raw) return {unlocked:0, completed:[]};
+      if(!raw) return fixStats({unlocked:0, completed:[]});
       const parsed = JSON.parse(raw);
       if(typeof parsed.unlocked !== "number") parsed.unlocked = 0;
       if(!Array.isArray(parsed.completed)) parsed.completed = [];
+      fixStats(parsed);
       return parsed;
-    }catch(e){ return {unlocked:0, completed:[]}; }
+    }catch(e){ return fixStats({unlocked:0, completed:[]}); }
+  }
+  // 結局畫面用的成果統計
+  function fixStats(p){
+    if(!p.stats || typeof p.stats!=="object") p.stats = {};
+    if(typeof p.stats.wrong!=="number") p.stats.wrong = 0;
+    if(!p.stats.perfect || typeof p.stats.perfect!=="object") p.stats.perfect = {};
+    if(!p.stats.scaffold || typeof p.stats.scaffold!=="object") p.stats.scaffold = {};
+    return p;
   }
   function saveSave(){
     try{ localStorage.setItem(SAVE_KEY, JSON.stringify(progress)); }catch(e){}
@@ -1437,6 +1629,8 @@
     victoryContent.classList.remove("reveal");
     victoryOverlay.hidden = false;
     victoryParticles.innerHTML = "";
+    showVictoryView("main");
+    renderRecap();
     spawnVictoryParticles();
     // crossfade from the "curse dissolving" portrait to the "fully freed" one
     setTimeout(()=> victoryContent.classList.add("reveal"), 900);
@@ -1456,6 +1650,162 @@
     });
   }
 
+  /* ---------- 結局：成果回顧與結業證書 ---------- */
+  function getRecap(){
+    const st = progress.stats || {};
+    const n = LEVELS.length;
+    let perfect = 0, scaffold = 0;
+    for(let i=0;i<n;i++){
+      if(st.perfect && st.perfect[i]) perfect++;
+      if(st.scaffold && st.scaffold[i]) scaffold++;
+    }
+    return {n, perfect, scaffold, wrong: st.wrong||0};
+  }
+
+  function renderRecap(){
+    const rb = $("recapBadges"), rs = $("recapStats");
+    rb.innerHTML = "";
+    for(let s=1;s<=3;s++){
+      const d = document.createElement("div");
+      d.className = "recap-badge";
+      d.innerHTML = '<img src="'+IMG_DATA[STAGE_BADGE_IMG[s-1]]+'" alt="">'+STAGE_NAMES[s-1];
+      d.querySelector("img").style.animationDelay = (1.3+s*0.18)+"s";
+      rb.appendChild(d);
+    }
+    const r = getRecap();
+    const items = [
+      '一次就答對 <b>'+r.perfect+'</b> / '+r.n+' 關',
+      '運用解題鷹架 <b>'+r.scaffold+'</b> 關',
+      '從錯誤中修正 <b>'+r.wrong+'</b> 次'
+    ];
+    rs.innerHTML = items.map(t=>'<span class="recap-stat">'+t+'</span>').join("");
+    const nameInput = $("certName");
+    if(progress.name && !nameInput.value) nameInput.value = progress.name;
+    $("certErr").hidden = true;
+  }
+
+  function showVictoryView(which){
+    $("victoryMain").hidden = which!=="main";
+    $("victoryCert").hidden = which!=="cert";
+    victoryContent.classList.toggle("cert-mode", which==="cert");
+    victoryOverlay.scrollTop = 0;
+  }
+
+  function loadImg(src){
+    return new Promise(res=>{ const im = new Image(); im.onload = ()=>res(im); im.onerror = ()=>res(null); im.src = src; });
+  }
+
+  function rocDate(){
+    const t = new Date();
+    return "中華民國 "+(t.getFullYear()-1911)+" 年 "+(t.getMonth()+1)+" 月 "+t.getDate()+" 日";
+  }
+
+  async function drawCertificate(name){
+    const W = 1600, H = 1130;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d");
+    const SERIF = '"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif';
+    const SANS = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+    // 羊皮紙底
+    let gr = g.createLinearGradient(0,0,0,H);
+    gr.addColorStop(0,"#fffaee"); gr.addColorStop(1,"#f1e1bd");
+    g.fillStyle = gr; g.fillRect(0,0,W,H);
+    gr = g.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.85);
+    gr.addColorStop(0,"rgba(190,140,70,0)"); gr.addColorStop(1,"rgba(190,140,70,.28)");
+    g.fillStyle = gr; g.fillRect(0,0,W,H);
+    // 金色雙框
+    const gold = g.createLinearGradient(0,0,W,H);
+    gold.addColorStop(0,"#f6dc8e"); gold.addColorStop(.4,"#c9922f"); gold.addColorStop(.7,"#8f6119"); gold.addColorStop(1,"#ecc865");
+    g.strokeStyle = gold; g.lineWidth = 9; g.strokeRect(38,38,W-76,H-76);
+    g.lineWidth = 2.5; g.strokeRect(60,60,W-120,H-120);
+    // 四角寶石
+    [[49,49],[W-49,49],[49,H-49],[W-49,H-49]].forEach(([x,y])=>{
+      g.save(); g.translate(x,y); g.rotate(Math.PI/4);
+      g.fillStyle = gold; g.fillRect(-21,-21,42,42);
+      const tg = g.createLinearGradient(-14,-14,14,14);
+      tg.addColorStop(0,"#c9fff3"); tg.addColorStop(.5,"#22a99a"); tg.addColorStop(1,"#0d5f63");
+      g.fillStyle = tg; g.fillRect(-14,-14,28,28);
+      g.restore();
+    });
+    const [kingIm, frameIm, b1, b2, b3] = await Promise.all([
+      loadImg(IMG_DATA.king_freed), loadImg(IMG_DATA.certificate),
+      loadImg(IMG_DATA.badge1), loadImg(IMG_DATA.badge2), loadImg(IMG_DATA.badge3)
+    ]);
+    // 頂部：解咒後的國王＋徽章框
+    const ex = W/2, ey = 205, er = 150;
+    if(kingIm){
+      g.save(); g.beginPath(); g.arc(ex, ey+8, er*0.6, 0, Math.PI*2); g.clip();
+      const sz = er*1.2; g.drawImage(kingIm, ex-sz/2, ey+8-sz*0.5, sz, sz); g.restore();
+    }
+    if(frameIm) g.drawImage(frameIm, ex-er, ey-er, er*2, er*2);
+    g.textAlign = "center"; g.textBaseline = "alphabetic";
+    // 標題
+    g.fillStyle = "#7a4f14"; g.font = "700 74px "+SERIF;
+    g.fillText("魔藥學大師結業證書", W/2, 440);
+    g.fillStyle = "#8a6a3f"; g.font = "500 30px "+SERIF;
+    g.fillText("茲證明", W/2, 505);
+    // 姓名
+    g.fillStyle = "#5a2d82"; g.font = "700 88px "+SERIF;
+    g.fillText(name, W/2, 610);
+    const nw = Math.max(320, g.measureText(name).width + 120);
+    const ul = g.createLinearGradient(W/2-nw/2,0,W/2+nw/2,0);
+    ul.addColorStop(0,"rgba(196,145,55,0)"); ul.addColorStop(.2,"rgba(196,145,55,.9)"); ul.addColorStop(.8,"rgba(196,145,55,.9)"); ul.addColorStop(1,"rgba(196,145,55,0)");
+    g.fillStyle = ul; g.fillRect(W/2-nw/2, 632, nw, 3);
+    // 內文
+    g.fillStyle = "#5a3d1e"; g.font = "500 31px "+SERIF;
+    g.fillText("完成《魔藥學大師：濃度大挑戰》全部 "+LEVELS.length+" 道試煉，", W/2, 700);
+    g.fillText("精通重量百分濃度、體積百分濃度、稀釋與溶解度，特頒此證。", W/2, 748);
+    // 三枚章節徽章
+    const bs = 116, by = 790, gap = 250;
+    [b1,b2,b3].forEach((im,i)=>{
+      const cx = W/2 + (i-1)*gap;
+      if(im) g.drawImage(im, cx-bs/2, by, bs, bs);
+      g.fillStyle = "#7a4f14"; g.font = "600 24px "+SANS;
+      g.fillText(STAGE_NAMES[i], cx, by+bs+32);
+    });
+    // 成果統計
+    const r = getRecap();
+    g.fillStyle = "#8a6a3f"; g.font = "500 24px "+SANS;
+    g.fillText("一次就答對 "+r.perfect+" / "+r.n+" 關　·　運用解題鷹架 "+r.scaffold+" 關　·　從錯誤中修正 "+r.wrong+" 次", W/2, 1000);
+    // 日期與署名
+    g.textAlign = "left"; g.fillStyle = "#5a3d1e"; g.font = "500 26px "+SERIF;
+    g.fillText(rocDate(), 110, 1050);
+    g.textAlign = "right";
+    g.fillText("皇家藥水學院　院長", W-110, 1050);
+    g.textAlign = "center"; g.fillStyle = "rgba(120,90,60,.45)"; g.font = "400 18px "+SANS;
+    g.fillText("其哲老師設計", W/2, 1050);
+    return cv.toDataURL("image/png");
+  }
+
+  $("certMakeBtn").addEventListener("click", async ()=>{
+    playClick();
+    const name = $("certName").value.trim();
+    const err = $("certErr");
+    if(!name){ err.textContent = "先寫下你的名字，才能領取證書喔！"; err.hidden = false; $("certName").focus(); return; }
+    err.hidden = true;
+    progress.name = name; saveSave();
+    const btn = $("certMakeBtn"); btn.disabled = true; btn.textContent = "製作中…";
+    try{
+      const url = await drawCertificate(name);
+      $("certImg").src = url;
+      const a = $("certDownload");
+      a.href = url;
+      a.download = "魔藥學大師結業證書_"+name.replace(/[^\p{L}\p{N} _-]/gu,"")+".png";
+      showVictoryView("cert");
+      if(typeof playSuccess==="function") playSuccess();
+    }catch(e){
+      err.textContent = "證書製作失敗，請再試一次。"; err.hidden = false;
+    }
+    btn.disabled = false; btn.textContent = "領取證書";
+  });
+  $("certName").addEventListener("keydown", e=>{ if(e.key==="Enter") $("certMakeBtn").click(); });
+  $("certBackBtn").addEventListener("click", ()=>{ playClick(); showVictoryView("main"); });
+  $("victoryReplayBtn").addEventListener("click", ()=>{
+    playClick();
+    hideVictoryOverlay();
+    startLevel(0);
+  });
+
   /* ============ Level lifecycle ============ */
   function currentLevel(){ return LEVELS[state.levelIndex]; }
 
@@ -1465,6 +1815,8 @@
     state.data = lvl.gen();
     state.attempts = 0;
     state.bossPhase = 1;
+    state.scForceOpen = false;
+    state.levelWrong = 0;
     state.genId++;
     // 進入新階段（或重玩某階段第一關）時播放開場
     const isStageFirst = LEVELS.findIndex(l=>l.stage===lvl.stage) === idx;
@@ -1483,6 +1835,16 @@
     beakerCrystals.innerHTML = "";
     hideNextBtn();
     render();
+    playEnterAnim();
+  }
+
+  function playEnterAnim(){
+    [storyBox, $("goalBox"), $("recipeCard")].forEach((el,i)=>{
+      if(!el || el.hidden) return;
+      el.classList.remove("enter-anim"); void el.offsetWidth;
+      el.style.animationDelay = (i*0.09)+"s";
+      el.classList.add("enter-anim");
+    });
   }
 
   function initMaterials(lvl){
@@ -1540,7 +1902,7 @@
   const STAGE_INTRO = [
     { chapter:"第 一 章", story:"魔法學院的溫室醫護站裡，受傷的小魔物們正等著你。<br>學會「重量百分濃度」，調出你的第一瓶解毒劑！" },
     { chapter:"第 二 章", story:"煉製工坊的大鍋爐正咕嘟作響，柑橘香氣四溢。<br>這裡的藥劑用「體積」計量，稀釋與濃縮都藏著學問。" },
-    { chapter:"第 三 章", story:"王宮深處，紫色詛咒籠罩著王座。<br>溶解度的極限、沉澱的陷阱——這是成為大藥水師的最後試煉。" }
+    { chapter:"第 三 章", story:"王宮深處，紫色詛咒籠罩著王座。<br>溶解度的極限、沉澱的陷阱——這是成為魔藥學大師的最後試煉。" }
   ];
   const stageIntro = $("stageIntro");
   let introClosing = false;
@@ -1605,6 +1967,8 @@
         dot.disabled = !unlocked;
         if(i===state.levelIndex) dot.classList.add("current");
         if(progress.completed[i]) dot.classList.add("done");
+        if(lvl.mode==="boss") dot.classList.add("boss");
+        if(state.justDone===i){ dot.classList.add("just-done"); state.justDone = null; }
         dot.title = lvl.name;
         dot.addEventListener("click", ()=>{ if(unlocked){ playClick(); startLevel(i); } });
         row.appendChild(dot);
@@ -1622,6 +1986,7 @@
       const earned = idxs.every(i=>progress.completed[i]);
       const b = document.createElement("div");
       b.className = "badge"+(earned?" earned":"");
+      if(earned && state.justBadge===s){ b.classList.add("just-earned"); state.justBadge = null; }
       const img = document.createElement("img");
       img.src = IMG_DATA[STAGE_BADGE_IMG[s-1]];
       img.alt = STAGE_NAMES[s-1];
@@ -1823,6 +2188,47 @@
     return btn;
   }
 
+  // 加入材料時，讓晶體或水滴落入燒杯並在液面泛起漣漪
+  function spawnPour(target, amount, lvl){
+    if(!particleLayer || amount<=0) return;
+    const wrap = $("beakerWrap"); if(!wrap) return;
+    const stage = particleLayer.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    if(!stage.height) return;
+    const fill = Math.max(state._fillRatio||0, 0.06);
+    const surface = (wr.top - stage.top) + wr.height*(1 - fill*0.9);
+    const fy = Math.max(30, surface - stage.height*0.06);
+    const n = Math.min(4, Math.max(1, Math.ceil(Math.log2(amount+1))));
+    const isCrystal = target==="solute" && isWeightLikeMode(lvl);
+    const crystalImg = IMG_DATA[lvl.mode==="saturation" ? "crystal_amber" : "crystal_teal"];
+    for(let i=0;i<n;i++){
+      const el = document.createElement("div");
+      el.className = "fall-item";
+      const dur = 0.5 + Math.random()*0.15, delay = i*0.07;
+      el.style.setProperty("--fx", (Math.random()*36-18)+"px");
+      el.style.setProperty("--fy", fy+"px");
+      el.style.setProperty("--fd", dur+"s");
+      el.style.animationDelay = delay+"s";
+      if(isCrystal){
+        el.innerHTML = '<img src="'+crystalImg+'" alt="">';
+        el.style.setProperty("--fr", (Math.random()*240-120)+"deg");
+      } else {
+        const d = document.createElement("div");
+        d.className = "fall-drop";
+        if(target==="solute"){ d.style.setProperty("--dc","#ffd27a"); d.style.setProperty("--dc2","#d9860f"); }
+        el.appendChild(d);
+      }
+      el.style.marginLeft = isCrystal ? "-16px" : "-5px";
+      particleLayer.appendChild(el);
+      setTimeout(()=>el.remove(), (dur+delay)*1000+80);
+    }
+    const rp = document.createElement("div");
+    rp.className = "ripple";
+    rp.style.top = (surface-4)+"px";
+    rp.style.setProperty("--rd", "0.5s");
+    particleLayer.appendChild(rp);
+    setTimeout(()=>rp.remove(), 1400);
+  }
+
   function adjust(target, amount){
     const lvl = currentLevel();
     playPour();
@@ -1842,6 +2248,7 @@
     }
     feedbackBox.hidden = true;
     render();
+    spawnPour(target, amount, lvl);
   }
 
   function renderBeaker(lvl){
@@ -1890,6 +2297,7 @@
     state._lastPct = pct;
     state._lastTotal = total;
     state._precipitate = precipitate;
+    state._fillRatio = fillRatio;
   }
 
   function renderReadout(lvl){
@@ -1935,6 +2343,9 @@
       ["溶劑", round1(state.solvent)+unit],
       ["總量", round1(state._lastTotal)+unit]
     ];
+    const prevRead = state._prevRead || {};
+    const readKey = state.genId+"|"+state.bossPhase;
+    state._prevRead = {_k:readKey};
     if(lvl.revealPct){
       items.push(["目前濃度", pct+(isWeightLike?"%":" vol%")]);
     } else {
@@ -1944,6 +2355,8 @@
       const el = document.createElement("div");
       el.className="stat";
       el.innerHTML = label+"<b>"+val+"</b>";
+      if(prevRead._k===readKey && prevRead[label]!==undefined && prevRead[label]!==val) el.classList.add("bump");
+      state._prevRead[label] = val;
       readout.appendChild(el);
     });
     if(lvl.mode==="saturation" && state._precipitate>0){
@@ -2039,7 +2452,8 @@
     recipeCard.classList.toggle("compact", r.locked);
     if(r.locked){
       const parts = recipeFields(lvl).map(f=>f.label+' <b>'+r.values[f.k]+' '+f.unit+'</b>');
-      recipeCard.innerHTML = '<div class="recipe-summary"><span class="rs-tag">藥方已確定</span>'+parts.join('、')+'</div>';
+      recipeCard.innerHTML = '<div class="recipe-summary"><span class="rs-tag'+(r.justLocked?' stamp':'')+'">藥方已確定</span>'+parts.join('、')+'</div>';
+      r.justLocked = false;
       return;
     }
     let html = '<div class="recipe-title">藥方卡：先算再調</div>';
@@ -2080,7 +2494,7 @@
         renderRecipe(lvl); return;
       }
     }
-    r.err = ""; r.locked = true;
+    r.err = ""; r.locked = true; r.justLocked = true;
     playClick();
     feedbackBox.hidden = true;
     render();
@@ -2094,6 +2508,25 @@
   }
 
   // 答錯滿 MAX_WRONG 次：換一組新數字，之前試出來的資訊全部作廢
+  // 答錯後打開鷹架、閃一下提醒，並讓學生一鍵跳過去
+  function offerScaffold(){
+    if(!buildScaffold(currentLevel())) return false;
+    state.scForceOpen = true;
+    renderScaffold(currentLevel(), true);
+    scaffoldBox.classList.remove("sc-flash"); void scaffoldBox.offsetWidth; scaffoldBox.classList.add("sc-flash");
+    const btn = document.createElement("button");
+    btn.className = "fb-scaffold-btn";
+    btn.textContent = (state.sc && state.sc.step>0) ? "回到解題鷹架，接著算" : "到解題鷹架，一步一步算";
+    btn.onclick = ()=>{
+      playClick();
+      try{ scaffoldBox.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){ scaffoldBox.scrollIntoView(); }
+      setTimeout(()=>{ const i=$("scInput"); if(i) i.focus({preventScroll:true}); }, 450);
+    };
+    feedbackBox.appendChild(document.createElement("br"));
+    feedbackBox.appendChild(btn);
+    return true;
+  }
+
   function rerollQuestion(){
     const lvl = currentLevel();
     const before = JSON.stringify(state.data);
@@ -2191,6 +2624,7 @@
                    : (near(v,V1-S,0.05) ? "那是水的體積喔！題目問的是溶質。"
                    : (near(v,C1*V1,0.05) ? "數字太大了！"+C1+"% 要換成小數 "+(C1/100)+" 再相乘。"
                    : (near(v,C1) ? C1+" 是濃度，不是體積。溶質 = 溶液體積 × 濃度。" : null))),
+            nudge:"想一想："+C1+"% 的意思是「每 100 mL 溶液裡有 "+C1+" mL 溶質」。這瓶有 "+V1+" mL，溶質是多少？",
             formula:V1+" × "+C1+"% = "+V1+" × "+(C1/100)+" = ？　（第 6 關學過的：溶質 = 溶液 × 濃度）",
             explain:V1+" × "+(C1/100)+" = "+num(S)+" mL" },
           { q:"加水後溶質還是 <b>"+num(S)+" mL</b>，而且要佔稀釋後溶液的 <b>"+C2+"%</b>。稀釋後的<b>溶液</b>總共是幾 mL？",
@@ -2198,12 +2632,14 @@
             trap:v=> near(v,V1) ? "加水之後溶液會變多，不會還是 "+V1+" mL。"
                    : (near(v,S*C2/100,0.05) ? "方向反了！應該是：溶液 × "+(C2/100)+" = "+num(S)+"，所以溶液 = "+num(S)+" ÷ "+(C2/100)+"。"
                    : (near(v,S) ? "那是溶質的量，溶液還包含水，一定比溶質多。" : null)),
+            nudge:"換個想法："+num(S)+" mL 是全部溶液的 "+C2+"%，那 1% 是多少 mL？全部（100%）又是多少 mL？",
             formula:num(S)+" ÷ "+C2+"% = "+num(S)+" ÷ "+(C2/100)+" = ？",
             explain:num(S)+" ÷ "+(C2/100)+" = "+num(V2)+" mL（驗算："+num(S)+" ÷ "+num(V2)+" × 100% = "+C2+"%）" },
           { q:"稀釋後溶液 <b>"+num(V2)+" mL</b>，原本已經有 <b>"+V1+" mL</b>。要<b>再加</b>幾 mL 的水？",
             unit:"mL", check:v=>near(v,W,0.05),
             trap:v=> near(v,V2,0.05) ? num(V2)+" mL 是稀釋後整瓶的體積，原本的 "+V1+" mL 已經在瓶子裡了，要扣掉。"
                    : (near(v,C1-C2) || near(v,V1*(C1-C2)/100,0.05) ? "濃度不能直接相減喔！要用「溶液變成多少 mL」來算。" : null),
+            nudge:"瓶子裡本來就有 "+V1+" mL，要變成 "+num(V2)+" mL，還差多少？",
             formula:num(V2)+" − "+V1+" = ？",
             explain:num(V2)+" − "+V1+" = "+num(W)+" mL" },
           { action:true, q:"把 <b>"+num(W)+" mL</b> 寫進藥方卡並確定，再用材料架加入 "+num(W)+" mL 的水（溶質不能動）。" }
@@ -2270,10 +2706,11 @@
     const key = state.genId+"|"+state.bossPhase;
     if(key !== state.scKey){
       state.scKey = key;
-      state.sc = {step:0, wrong:0, open:SCAFFOLD_START_OPEN, how:[], msg:"", lastVal:""};
+      state.sc = {step:0, wrong:0, open:SCAFFOLD_START_OPEN || !!lvl.scaffoldOpen || !!state.scForceOpen, how:[], msg:"", lastVal:""};
       state.scMeter = false;
       force = true;
     }
+    if(state.scForceOpen && !state.sc.open){ state.sc.open = true; force = true; }
     if(!force) return;   // 調整材料時不重畫，避免清掉學生正在輸入的數字
     const sc = state.sc;
     scaffoldBox.hidden = false;
@@ -2291,7 +2728,7 @@
     html += '<div class="sc-intro">'+def.intro+'</div>';
 
     def.steps.forEach((st,i)=>{
-      const cls = i<sc.step ? "done" : (i===sc.step ? "active" : "locked");
+      const cls = (i<sc.step ? "done" : (i===sc.step ? "active" : "locked")) + (i===sc.justDone ? " just" : "");
       // 尚未解鎖的步驟不顯示題目，避免前一步的答案（例如已溶解的克數）提前曝光
       html += '<div class="sc-step '+cls+'"><span class="sc-num">'+(i<sc.step?"✓":(i+1))+'</span>'+(cls==="locked" ? "完成上一步後解鎖" : st.q);
       if(i<sc.step){
@@ -2313,6 +2750,7 @@
       html += '<div class="sc-final">'+def.final+'</div>';
     }
     scaffoldBox.innerHTML = html;
+    sc.justDone = null;
 
     $("scToggle").onclick = ()=>{ playClick(); sc.open = false; renderScaffold(currentLevel(), true); };
     const input = $("scInput");
@@ -2321,12 +2759,14 @@
       const advance = how=>{
         sc.how[sc.step] = how;
         if(curr.onDone) curr.onDone();
+        sc.justDone = sc.step;
         sc.step++; sc.wrong = 0; sc.msg = ""; sc.lastVal = ""; sc.showFormula = false;
         renderScaffold(currentLevel(), true);
         renderReadout(currentLevel());
         const next = $("scInput"); if(next) next.focus();
       };
       const check = ()=>{
+        if(!progress.stats.scaffold[state.levelIndex]){ progress.stats.scaffold[state.levelIndex] = true; saveSave(); }
         const raw = input.value.trim();
         const v = parseFloat(raw);
         sc.lastVal = raw;
@@ -2339,7 +2779,7 @@
         } else {
           playFail();
           sc.wrong++;
-          sc.msg = (curr.trap && curr.trap(v)) || "還不太對，再想想看～"+(sc.wrong>=2?"":"（可以對照上方的公式卷軸）");
+          sc.msg = (curr.trap && curr.trap(v)) || curr.nudge || ("還不太對，再想想看～"+(sc.wrong>=2?"":"（可以對照上方的公式卷軸）"));
         }
         renderScaffold(currentLevel(), true);
         const again = $("scInput"); if(again){ again.focus(); again.select(); }
@@ -2510,17 +2950,22 @@
 
     if(!result.ok && !result.soft){
       state.wrong++;
+      state.levelWrong = (state.levelWrong||0) + 1;
+      progress.stats.wrong++; saveSave();
       if(state.wrong >= MAX_WRONG){
         const changed = rerollQuestion();
         feedbackBox.hidden = false;
         feedbackBox.className = "feedback-box bad";
+        const hasSc = !!buildScaffold(currentLevel());
         feedbackBox.textContent = "已經錯 "+MAX_WRONG+" 次，藥水爐冒煙了！"+
           (changed ? "院長換了一組新的數字，請看清楚題目重新計算。" : "院長把這一題重新設定了，請從頭仔細計算。")+
-          "卡住的話，打開「思考提示」"+(buildScaffold(currentLevel()) ? "或「解題鷹架」" : "")+"幫忙吧！";
+          (hasSc ? "別放棄，這次跟著解題鷹架一步一步來，很快就能算出來！" : "卡住的話，打開「思考提示」幫忙吧！");
+        if(hasSc) offerScaffold();
       } else {
         feedbackBox.textContent = result.msg+"（還剩 "+(MAX_WRONG-state.wrong)+" 次機會）";
         renderChances();
         if(needsRecipe(currentLevel())) render();
+        offerScaffold();
       }
     }
 
@@ -2552,7 +2997,15 @@
           render();
         };
       } else {
+        const stageOfLvl = lvl.stage;
+        const stageIdxs = LEVELS.map((l,i)=>l.stage===stageOfLvl?i:-1).filter(i=>i>=0);
+        const hadBadge = stageIdxs.every(i=>progress.completed[i]);
+        if(!state.levelWrong) progress.stats.perfect[state.levelIndex] = true;
         markLevelComplete(state.levelIndex);
+        state.justDone = state.levelIndex;
+        if(!hadBadge && stageIdxs.every(i=>progress.completed[i])) state.justBadge = stageOfLvl;
+        renderStageTabs();
+        renderBadges();
         const isLast = state.levelIndex >= LEVELS.length-1;
         nextBtn.textContent = isLast ? "完成所有關卡！" : "前往下一關";
         nextBtn.hidden = false;
@@ -2573,6 +3026,11 @@
     } else {
       spawnParticles("smoke");
       playFail();
+      if(!result.soft){
+        const bw = $("beakerWrap");
+        if(bw){ bw.classList.remove("wobble"); void bw.offsetWidth; bw.classList.add("wobble"); }
+        feedbackBox.classList.remove("shake"); void feedbackBox.offsetWidth; feedbackBox.classList.add("shake");
+      }
       // 答錯時，如果思考提示還沒打開，讓按鈕閃一下提醒學生
       if(hintBox.hidden){
         hintToggle.classList.remove("nudge"); void hintToggle.offsetWidth; hintToggle.classList.add("nudge");
@@ -2607,7 +3065,9 @@
   $("musicBtn").addEventListener("click", ()=>{ setMusic(!musicOn); });
   $("resetBtn").addEventListener("click", ()=>{
     if(confirm("確定要清除所有通關紀錄與徽章嗎？這個動作無法復原。")){
-      progress = {unlocked:0, completed:[]};
+      const keepName = progress.name;
+      progress = fixStats({unlocked:0, completed:[]});
+      if(keepName) progress.name = keepName;
       saveSave();
       startLevel(0);
     }
